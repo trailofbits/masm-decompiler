@@ -127,10 +127,10 @@ fn contains_if(stmts: &[Stmt], depth: usize) -> bool {
                 then_body,
                 else_body,
                 ..
-            } if depth > 0 => {
-                if contains_if(then_body, depth - 1) || contains_if(else_body, depth - 1) {
-                    return true;
-                }
+            } if depth > 0
+                && (contains_if(then_body, depth - 1) || contains_if(else_body, depth - 1)) =>
+            {
+                return true;
             }
             _ => {}
         }
@@ -156,10 +156,11 @@ fn contains_while(stmts: &[Stmt], depth: usize) -> bool {
                 then_body,
                 else_body,
                 ..
-            } if depth > 0 => {
-                if contains_while(then_body, depth - 1) || contains_while(else_body, depth - 1) {
-                    return true;
-                }
+            } if depth > 0
+                && (contains_while(then_body, depth - 1)
+                    || contains_while(else_body, depth - 1)) =>
+            {
+                return true;
             }
             _ => {}
         }
@@ -185,10 +186,11 @@ fn contains_repeat(stmts: &[Stmt], depth: usize) -> bool {
                 then_body,
                 else_body,
                 ..
-            } if depth > 0 => {
-                if contains_repeat(then_body, depth - 1) || contains_repeat(else_body, depth - 1) {
-                    return true;
-                }
+            } if depth > 0
+                && (contains_repeat(then_body, depth - 1)
+                    || contains_repeat(else_body, depth - 1)) =>
+            {
+                return true;
             }
             _ => {}
         }

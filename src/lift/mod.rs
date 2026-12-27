@@ -2270,12 +2270,7 @@ fn lift_while(
         init: cond_var,
         step: cond_step,
     });
-    for ((dest, init), step) in phi_vars
-        .iter()
-        .cloned()
-        .zip(entry_vars.into_iter())
-        .zip(step_vars.into_iter())
-    {
+    for ((dest, init), step) in phi_vars.iter().cloned().zip(entry_vars).zip(step_vars) {
         phis.push(LoopPhi { dest, init, step });
     }
 
